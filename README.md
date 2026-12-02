@@ -2,7 +2,7 @@
 
 A self-contained, zero-dependency AC power-flow workbench: damped Newton-Raphson solver, reactive-limit PV to PQ switching, DC approximation, branch flows and losses, a ranked N-1 security scanner, a Solar PV + battery Volt-VAR optimizer, deterministic audit exports and local CSV/JSON downloads. Every network is a synthetic teaching benchmark, not a published IEEE test system or measured grid data.
 
-**Live demo:** [https://aariv.me/gridflow-ac/](https://aariv.me/gridflow-ac/)
+**Live demo:** [https://aariv.xyz/gridflow-ac/](https://aariv.xyz/gridflow-ac/)
 
 ## Quick start
 
