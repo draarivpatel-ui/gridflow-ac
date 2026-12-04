@@ -543,7 +543,8 @@ describe('N-1 screening and exports', () => {
     const scripts = h.document.querySelectorAll('script[src]');
     assert.equal(scripts.length, 2);
     for (const s of scripts) assert.match(s.getAttribute('src'), /^(src\/gridflow\.cjs|app\.js)$/);
-    assert.doesNotMatch(h.html, /https?:\/\//);
+    const firstPartySocialUrlTags = /<meta\s+(?:property="og:(?:image|url)"|name="twitter:image")\s+content="https:\/\/aariv\.xyz\/gridflow-ac(?:\/[^"]*)?"\s*>/g;
+    assert.doesNotMatch(h.html.replace(firstPartySocialUrlTags, ''), /https?:\/\//);
     const ids = h.document.querySelectorAll('[id]').map(n => n.id);
     assert.equal(new Set(ids).size, ids.length);
     h.dispose();

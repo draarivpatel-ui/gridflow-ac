@@ -47,7 +47,9 @@ describe('security metadata and offline guarantees', () => {
 
   test('no external URLs, scripts, styles, fonts or iframes are referenced', () => {
     const html = read('index.html');
-    assert.doesNotMatch(html, /https?:\/\//, 'absolute URL in markup');
+    const firstPartySocialUrlTags = /<meta\s+(?:property="og:(?:image|url)"|name="twitter:image")\s+content="https:\/\/aariv\.xyz\/gridflow-ac(?:\/[^"]*)?"\s*>/g;
+    const withoutSocialMetadata = html.replace(firstPartySocialUrlTags, '');
+    assert.doesNotMatch(withoutSocialMetadata, /https?:\/\//, 'absolute URL in markup');
     assert.doesNotMatch(html, /src=["']\/\//, 'protocol-relative URL');
     assert.doesNotMatch(html, /<link[^>]+stylesheet[^>]+href=["'](?!style\.css)/i, 'external stylesheet');
     assert.doesNotMatch(html, /<iframe/i, 'iframe embed');
